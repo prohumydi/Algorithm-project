@@ -1,6 +1,4 @@
-// ==========================================
-// MEMBER 5: LEAFLET MAP, OSRM & UI INTERACTION
-// ==========================================
+
 const DEFAULT_ZOOM = 14;
 const ROUTE_LINE_COLOR = "#ef4444";
 
