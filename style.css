@@ -1,0 +1,344 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f0f4f8;
+    color: #1e293b;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    background: linear-gradient(135deg, #0f766e, #0284c7);
+    color: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+    font-size: 1.7rem;
+    margin-bottom: 5px;
+}
+
+.main-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 20px;
+    align-items: start;
+}
+
+@media (max-width: 850px) {
+    .main-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.card {
+    background: #ffffff;
+    padding: 18px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    margin-bottom: 20px;
+}
+
+.card h2 {
+    font-size: 1.15rem;
+    margin-bottom: 12px;
+    color: #0f766e;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 6px;
+}
+
+.hint-text {
+    font-size: 0.8rem;
+    color: #64748b;
+    margin-bottom: 10px;
+}
+
+.routes-heading {
+    font-size: 0.95rem;
+    color: #0f766e;
+    margin-bottom: 2px;
+}
+
+.add-route-card {
+    margin-top: 12px;
+}
+
+.form-group {
+    margin-bottom: 12px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 5px;
+    font-size: 0.88rem;
+}
+
+select,
+input {
+    width: 100%;
+    padding: 9px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.9rem;
+}
+
+.form-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.btn {
+    width: 100%;
+    padding: 11px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+    margin-top: 5px;
+}
+
+.secondary-btn {
+    background-color: #0f766e;
+    color: #ffffff;
+}
+
+.secondary-btn:hover {
+    background-color: #115e59;
+}
+
+.danger-btn {
+    background-color: #e2e8f0;
+    color: #475569;
+    font-size: 0.82rem;
+    margin-top: 8px;
+}
+
+.danger-btn:hover {
+    background-color: #cbd5e1;
+}
+
+.map-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 6px;
+}
+
+.map-header h2 {
+    border: none;
+    margin: 0;
+    padding: 0;
+}
+
+.coord-badge {
+    background: #f1f5f9;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    color: #334155;
+    font-family: monospace;
+}
+
+#map {
+    height: 360px;
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    z-index: 1;
+}
+
+.marker-green {
+    filter: hue-rotate(270deg) saturate(2.5) brightness(0.95);
+}
+
+.marker-purple {
+    filter: hue-rotate(65deg) saturate(1.8);
+}
+
+.route-options-box {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.route-option-card {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 14px;
+    background: #ffffff;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.route-option-card:hover {
+    border-color: #ef4444;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(239, 68, 68, 0.12);
+}
+
+.route-option-card.active {
+    border: 2px solid #ef4444;
+    background: #fff5f5;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.16);
+}
+
+.route-option-card.highlight-shortest {
+    border-left: 5px solid #2563eb;
+    background: #eff6ff;
+}
+
+.route-option-card.highlight-lowest {
+    border-left: 5px solid #16a34a;
+    background: #f0fdf4;
+}
+
+.route-option-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+    color: #0f172a;
+}
+
+.rank-pill {
+    background: #0f172a;
+    color: #ffffff;
+    font-size: 0.72rem;
+    padding: 3px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.rank-pill.shortest-pill {
+    background: #1d4ed8;
+}
+
+.rank-pill.lowest-pill {
+    background: #15803d;
+}
+
+.tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.tag-shortest {
+    background: #dbeafe;
+    color: #1d4ed8;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+}
+
+.tag-lowest {
+    background: #dcfce7;
+    color: #15803d;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+}
+
+.tag-benefit {
+    background: #fef3c7;
+    color: #b45309;
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+}
+
+.route-meta {
+    font-size: 0.85rem;
+    color: #334155;
+    line-height: 1.55;
+    border-top: 1px dashed #e2e8f0;
+    padding-top: 8px;
+}
+
+.hidden {
+    display: none;
+}
+
+.badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+.summary-box {
+    display: flex;
+    justify-content: space-between;
+    background: #f0fdfa;
+    border: 1px solid #99f6e4;
+    padding: 12px;
+    border-radius: 8px;
+    margin: 12px 0;
+}
+
+.summary-item {
+    text-align: center;
+}
+
+.summary-item span {
+    display: block;
+    font-size: 0.8rem;
+    color: #475569;
+}
+
+.summary-item strong {
+    font-size: 1.15rem;
+    color: #0f766e;
+}
+
+.step-item {
+    padding: 10px;
+    border-left: 3px solid #0284c7;
+    background: #f8fafc;
+    margin-bottom: 8px;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.92rem;
+}
+
+.transfer-alert {
+    background: #fef3c7;
+    color: #b45309;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin: 8px 0;
+    border-left: 4px solid #f59e0b;
+}
