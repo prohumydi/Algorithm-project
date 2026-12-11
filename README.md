@@ -16,12 +16,11 @@ An interactive web-based public transport route finder and live map for **Sylhet
 ## 👥 Team Members & File Architecture
 
 **Algorithm Project — Group Members:**
-1. **Apurbo Deb Dipto** 
-2. **Mehedi Hasan Humydi**
-3. **Shah Abu Nahid**
+1. **Mehedi Hasan Humydi**
+2. **Kollul Roy**
+3. **Apurbo Deb Dipto**
 4. **Abdullah Al Murshed**
-5. **Kollul Roy**
-
+5. **Shah Abu Nahid**
 | File Name | Responsibility & Module Description |
 | :--- | :--- |
 | `index.html` | Main page layout, route selector dropdowns, map container, and Add Route drawer |
