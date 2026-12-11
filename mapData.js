@@ -1,6 +1,4 @@
-// ==========================================
-// MEMBER 3: SYLHET COORDINATES, ROUTES & STORAGE
-// ==========================================
+
 const STORAGE_KEYS = {
     coords: "sylhet_coords",
     routes: "sylhet_routes"
