@@ -44,4 +44,4 @@ An interactive web-based public transport route finder and live map for **Sylhet
 
 1. Clone this repository:
    ```bash
-   git clone <your-repository-url>
+   (https://prohumydi.github.io/Algorithm-project/)
